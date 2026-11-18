@@ -41,8 +41,9 @@
 static const char *COLORNAME(NFmiColorTools::Color col)
 {
   static char buf[100];
-  sprintf(buf,
-          "%02x%02x%02x%02x",
+  snprintf(buf,
+           sizeof(buf),
+           "%02x%02x%02x%02x",
           127 - NFmiColorTools::GetAlpha(col),
           NFmiColorTools::GetRed(col),
           NFmiColorTools::GetGreen(col),

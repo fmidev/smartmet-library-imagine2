@@ -158,6 +158,7 @@
 #include <newbase/NFmiSettings.h>
 #include <newbase/NFmiStringTools.h>
 #include <newbase/NFmiTime.h>
+#include <cpl_error.h>
 #include <cstdlib>
 #include <fstream>
 #include <iomanip>
@@ -252,10 +253,12 @@ void SetSpatialReference(OGRSpatialReference &theSpatialReference,
         "+proj=tmerc +lat_0=0 +lon_0=27 +k=1 +x_0=3500000 +y_0=0 +ellps=intl +units=m +wktext "
         "+towgs84=-96.0617,-82.4278,-121.7535,4.80107,0.34543,-1.37646,1.4964 +no_defs";
 
+  CPLErrorReset();
   auto err = theSpatialReference.SetFromUserInput(proj4.c_str());
 
   if (err != OGRERR_NONE)
-    throw std::runtime_error("Failed to create spatial reference from '" + proj4 + "'");
+    throw std::runtime_error("Failed to create spatial reference from '" + proj4 +
+                             "': " + CPLGetLastErrorMsg());
 }
 }  // namespace
 

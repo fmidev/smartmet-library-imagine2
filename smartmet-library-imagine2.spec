@@ -90,6 +90,9 @@ rm -rf $RPM_BUILD_ROOT
 %package -n %{DEVELNAME}
 Summary: FMI %{DIRNAME} development files
 Provides: %{DEVELNAME}
+Requires: smartmet-library-newbase-devel
+Requires: gdal312-devel
+Requires: cairomm-devel
 Obsoletes: libsmartmet-imagine2-devel < 17.1.4
 
 %description -n %{DEVELNAME}
